@@ -146,6 +146,58 @@ This notebook provides an opportunity to explore:
 - TensorFlow 2.22.0
 - Jupyter Notebook
 
+
+
+### 2. Model Configuration
+
+| Parameter | Value |
+|---|---:|
+| TensorFlow version | 2.22.0 |
+| Number of sentence pairs | 24 |
+| Tamil vocabulary size | 15 |
+| English vocabulary size | 11 |
+| Sentence length | 3 words |
+| Embedding dimension | 32 |
+| Encoder LSTM units | 64 |
+| Decoder LSTM units | 64 |
+| Total trainable parameters | 51,469 |
+| Training epochs | 500 |
+| Batch size | 8 |
+
+### 3. Model Summary
+
+The model uses an encoder–decoder architecture:
+
+- **Encoder:** Tamil input → Embedding → LSTM
+- **Decoder:** English input → Embedding → LSTM
+- **Output:** Dense layer with 13 output classes at each of the three time steps.
+
+The encoder produces two latent-state vectors:
+
+- Hidden state: \(h \in \mathbb{R}^{1 \times 64}\)
+- Cell state: \(c \in \mathbb{R}^{1 \times 64}\)
+
+These states initialise the decoder.
+
+### 4. Training Results
+
+| Metric | Result |
+|---|---:|
+| Final training loss | 0.0000625592 |
+| Final training accuracy | 100% |
+
+### 5. Translation Results
+
+| Tamil input | Expected English output |
+|---|---|
+| நான் தண்ணீர் குடிக்கிறேன் | I drink water |
+| நீ பால் குடிக்கிறாய் | you drink milk |
+| அவன் உணவு சாப்பிடுகிறான் | he eats food |
+| அவள் தண்ணீர் குடிக்கிறாள் | she drinks water |
+
+For each input sentence, the encoder produces hidden and cell states of shape `(1, 64)`.
+
+**Note:** The 100% accuracy is the training accuracy obtained on the 24 generated sentence pairs. It demonstrates that this small model has learned the training examples; it does not establish generalisation to unseen Tamil sentences.
 ## Purpose
 
 The purpose of this experiment is to provide a compact, reproducible starting point for understanding neural machine translation.
