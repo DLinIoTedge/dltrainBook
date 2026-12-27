@@ -7,28 +7,16 @@ Application demonstrates a basic **Tamil-to-English language translation model**
 The objective is to illustrate how an encoder–decoder architecture learns a mapping between sentences in two languages. The example uses a small, synthetically generated dataset so that the complete training and inference workflow can be explored easily. This is an educational toy example, not a general-purpose machine translation system.
 
 ## Tamil–English Vocabulary and Sentence Construction
-
 ### 1. Vocabulary
 
-The toy example uses a small vocabulary consisting of 15 Tamil word forms and 11 English words.
+The toy example uses 15 distinct Tamil word forms and 11 distinct English words.
 
-| Category | Tamil | English |
+| Category | Tamil vocabulary | English vocabulary |
 |---|---|---|
-| Pronoun | நான் | I |
-| Pronoun | நீ | you |
-| Pronoun | அவன் | he |
-| Pronoun | அவள் | she |
-| Object | தண்ணீர் | water |
-| Object | பால் | milk |
-| Object | உணவு | food |
-| Verb | குடிக்கிறேன் | drink |
-| Verb | குடிக்கிறாய் | drink |
-| Verb | குடிக்கிறான் | drink |
-| Verb | குடிக்கிறாள் | drink |
-| Verb | சாப்பிடுகிறேன் | eat |
-| Verb | சாப்பிடுகிறாய் | eat |
-| Verb | சாப்பிடுகிறான் | eat |
-| Verb | சாப்பிடுகிறாள் | eat |
+| Pronouns | நான், நீ, அவன், அவள் | I, you, he, she |
+| Objects | தண்ணீர், பால், உணவு | water, milk, food |
+| Verbs | குடிக்கிறேன், குடிக்கிறாய், குடிக்கிறான், குடிக்கிறாள் | drink, drinks |
+|  | சாப்பிடுகிறேன், சாப்பிடுகிறாய், சாப்பிடுகிறான், சாப்பிடுகிறாள் | eat, eats |
 
 **Vocabulary notes:**
 
