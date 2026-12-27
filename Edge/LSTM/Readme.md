@@ -2,7 +2,7 @@
 
 ## Overview
 
-This notebook demonstrates a basic **Tamil-to-English language translation model** using a sequence-to-sequence (Seq2Seq) architecture with Long Short-Term Memory (LSTM) networks in TensorFlow.
+Application demonstrates a basic **Tamil-to-English language translation model** using a sequence-to-sequence (Seq2Seq) architecture with Long Short-Term Memory (LSTM) networks in TensorFlow.
 
 The objective is to illustrate how an encoder–decoder architecture learns a mapping between sentences in two languages. The example uses a small, synthetically generated dataset so that the complete training and inference workflow can be explored easily.
 
