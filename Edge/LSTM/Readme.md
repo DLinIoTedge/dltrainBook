@@ -197,6 +197,12 @@ These states initialise the decoder.
 
 For each input sentence, the encoder produces hidden and cell states of shape `(1, 64)`.
 
+| Model parameter | Value |
+|---|---:|
+| Trainable parameters | 51,469 |
+| Raw parameter storage (FP32) | 201.05 KB |
+| Saved Keras model size | 647.96 KB (0.633 MB) |
+
 **Note:** The 100% accuracy is the training accuracy obtained on the 24 generated sentence pairs. It demonstrates that this small model has learned the training examples; it does not establish generalisation to unseen Tamil sentences.
 ## Purpose
 
