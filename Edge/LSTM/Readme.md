@@ -148,7 +148,7 @@ This notebook provides an opportunity to explore:
 
 
 
-### 2. Model Configuration
+###   Model Configuration
 
 | Parameter | Value |
 |---|---:|
@@ -164,7 +164,7 @@ This notebook provides an opportunity to explore:
 | Training epochs | 500 |
 | Batch size | 8 |
 
-### 3. Model Summary
+###   Model Summary
 
 The model uses an encoder–decoder architecture:
 
@@ -179,14 +179,14 @@ The encoder produces two latent-state vectors:
 
 These states initialise the decoder.
 
-### 4. Training Results
+###   Training Results
 
 | Metric | Result |
 |---|---:|
 | Final training loss | 0.0000625592 |
 | Final training accuracy | 100% |
 
-### 5. Translation Results
+###   Translation Results
 
 | Tamil input | Expected English output |
 |---|---|
