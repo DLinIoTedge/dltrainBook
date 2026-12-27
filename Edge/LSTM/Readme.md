@@ -101,5 +101,3 @@ Further work would require a substantially larger and more diverse parallel corp
 
 ---
 
-**Author:** S. Jayakumar, Ph.D.  
-**Repository:** [DLinIoTedge/dltrainBook](https://github.com/DLinIoTedge/dltrainBook)
