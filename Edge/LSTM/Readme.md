@@ -4,13 +4,80 @@
 
 Application demonstrates a basic **Tamil-to-English language translation model** using a sequence-to-sequence (Seq2Seq) architecture with Long Short-Term Memory (LSTM) networks in TensorFlow.
 
-The objective is to illustrate how an encoder–decoder architecture learns a mapping between sentences in two languages. The example uses a small, synthetically generated dataset so that the complete training and inference workflow can be explored easily.
+The objective is to illustrate how an encoder–decoder architecture learns a mapping between sentences in two languages. The example uses a small, synthetically generated dataset so that the complete training and inference workflow can be explored easily. This is an educational toy example, not a general-purpose machine translation system.
 
-This is an educational toy example, not a general-purpose machine translation system.
+## Tamil–English Vocabulary and Sentence Construction
 
-## Notebook
+### 1. Vocabulary
 
-[`Edge/LSTM/Dec27Y26tamil2englishV1.ipynb`](Edge/LSTM/Dec27Y26tamil2englishV1.ipynb)
+The toy example uses a small vocabulary consisting of 15 Tamil word forms and 11 English words.
+
+| Category | Tamil | English |
+|---|---|---|
+| Pronoun | நான் | I |
+| Pronoun | நீ | you |
+| Pronoun | அவன் | he |
+| Pronoun | அவள் | she |
+| Object | தண்ணீர் | water |
+| Object | பால் | milk |
+| Object | உணவு | food |
+| Verb | குடிக்கிறேன் | drink |
+| Verb | குடிக்கிறாய் | drink |
+| Verb | குடிக்கிறான் | drink |
+| Verb | குடிக்கிறாள் | drink |
+| Verb | சாப்பிடுகிறேன் | eat |
+| Verb | சாப்பிடுகிறாய் | eat |
+| Verb | சாப்பிடுகிறான் | eat |
+| Verb | சாப்பிடுகிறாள் | eat |
+
+**Vocabulary notes:**
+
+- The Tamil vocabulary contains 4 pronouns, 3 objects and 8 verb forms? 
+- The English vocabulary contains 4 pronouns, 3 objects and 2 distinct verbs.
+- Tamil verb forms change according to the subject.
+- English verbs are represented using their base forms in this vocabulary table. In actual sentences, English third-person singular verbs take the appropriate inflection, such as *drinks* and *eats*.
+
+### 2. Sentence Construction Rules
+
+Every sentence in this toy example contains exactly three words.
+
+| Language | Sentence structure |
+|---|---|
+| Tamil | Subject + Object + Verb |
+| English | Subject + Verb + Object |
+
+This illustrates the difference in the usual word order between Tamil and English.
+
+### 3. Example Sentence Pairs
+
+| No. | Tamil sentence | English sentence |
+|---:|---|---|
+| 1 | நான் தண்ணீர் குடிக்கிறேன் | I drink water |
+| 2 | நான் பால் குடிக்கிறேன் | I drink milk |
+| 3 | நான் உணவு சாப்பிடுகிறேன் | I eat food |
+| 4 | நீ தண்ணீர் குடிக்கிறாய் | you drink water |
+| 5 | நீ பால் குடிக்கிறாய் | you drink milk |
+| 6 | நீ உணவு சாப்பிடுகிறாய் | you eat food |
+| 7 | அவன் தண்ணீர் குடிக்கிறான் | he drinks water |
+| 8 | அவன் பால் குடிக்கிறான் | he drinks milk |
+| 9 | அவன் உணவு சாப்பிடுகிறான் | he eats food |
+| 10 | அவள் தண்ணீர் குடிக்கிறாள் | she drinks water |
+| 11 | அவள் பால் குடிக்கிறாள் | she drinks milk |
+| 12 | அவள் உணவு சாப்பிடுகிறாள் | she eats food |
+
+### 4. Notes on the Toy Dataset
+
+1. Each sentence contains exactly three words.
+2. The Tamil sentence follows Subject–Object–Verb (SOV) ordering.
+3. The English sentence follows Subject–Verb–Object (SVO) ordering.
+4. Tamil verb forms encode subject-related grammatical information.
+5. English verb forms also change for third-person singular subjects.
+6. The dataset is intentionally small and uses simple sentence patterns to demonstrate sequence-to-sequence learning.
+
+**Scope:** This is a controlled educational example. It demonstrates basic sequence mapping and word-order differences; it does not represent the full grammar or vocabulary of either language.
+
+**Dataset consistency:** The 12 sentence pairs listed above are illustrative. The final README should reproduce the actual 24 sentence pairs and vocabulary used in the notebook.
+ 
 
 ## Model Architecture 
 
