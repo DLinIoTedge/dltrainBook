@@ -12,7 +12,7 @@ This is an educational toy example, not a general-purpose machine translation sy
 
 [`Edge/LSTM/Dec27Y26tamil2englishV1.ipynb`](Edge/LSTM/Dec27Y26tamil2englishV1.ipynb)
 
-## Model Architecture
+## Model Architecture 
 
 The implementation consists of:
 
