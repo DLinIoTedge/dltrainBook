@@ -203,6 +203,46 @@ For each input sentence, the encoder produces hidden and cell states of shape `(
 | Raw parameter storage (FP32) | 201.05 KB |
 | Saved Keras model size | 647.96 KB (0.633 MB) |
 
+### 3. Model Architecture and Layer Details
+
+The model uses an encoder–decoder LSTM architecture with separate embedding layers for Tamil and English.
+
+| Layer | Type | Output Shape | Parameters |
+|---|---|---|---:|
+| `tamil_input` | InputLayer | `(None, 3)` | 0 |
+| `english_input` | InputLayer | `(None, 3)` | 0 |
+| `tamil_embedding` | Embedding | `(None, 3, 32)` | 544 |
+| `english_embedding` | Embedding | `(None, 3, 32)` | 416 |
+| `encoder_lstm` | LSTM | `(None, 64)` × 2 | 24,832 |
+| `decoder_lstm` | LSTM | `(None, 3, 64)` + two states | 24,832 |
+| `english_output` | Dense | `(None, 3, 13)` | 845 |
+| **Total** | | | **51,469** |
+
+### 4. Layer Descriptions
+
+| Layer | Description |
+|---|---|
+| Tamil Input | Accepts a sequence of three Tamil word IDs. |
+| Tamil Embedding | Converts each Tamil word ID into a 32-dimensional vector. |
+| Encoder LSTM | Processes the Tamil sequence and produces a 64-dimensional hidden state and a 64-dimensional cell state. |
+| English Input | Accepts the shifted English target sequence used during training. |
+| English Embedding | Converts English word IDs into 32-dimensional vectors. |
+| Decoder LSTM | Uses the encoder's hidden and cell states to generate a sequence of 64-dimensional output vectors. |
+| English Output | A Dense layer produces 13 output scores at each time step, corresponding to the English vocabulary and special tokens. |
+
+### 5. Parameter Calculation
+
+| Layer | Calculation | Parameters |
+|---|---|---:|
+| Tamil Embedding | 17 × 32 | 544 |
+| English Embedding | 13 × 32 | 416 |
+| Encoder LSTM | 4 × 64 × (32 + 64 + 1) | 24,832 |
+| Decoder LSTM | 4 × 64 × (32 + 64 + 1) | 24,832 |
+| Dense Output | 64 × 13 + 13 | 845 |
+| **Total** | | **51,469** |
+
+**Note:** The encoder returns its final hidden and cell states. The decoder returns its sequence output along with its updated hidden and cell states. The parameter calculations include special-token slots in the vocabulary sizes.
+
 **Note:** The 100% accuracy is the training accuracy obtained on the 24 generated sentence pairs. It demonstrates that this small model has learned the training examples; it does not establish generalisation to unseen Tamil sentences.
 ## Purpose
 
